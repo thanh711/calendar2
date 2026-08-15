@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Lịch Âm Dương Việt Nam</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top-header">
+    <div class="header-row">
+      <button id="prevBtn" class="nav-btn">‹</button>
+      <div class="title-box">
+        <h1 id="solarTitle">Tháng 8 / 2026</h1>
+        <div id="lunarTitle" class="lunar-sub">Âm lịch: tháng 6 năm Bính Ngọ</div>
+      </div>
+      <button id="nextBtn" class="nav-btn">›</button>
+    </div>
+    <button id="todayBtn" class="today-btn">Hôm nay - <span id="todayLabel"></span></button>
+  </header>
+
+  <div class="main-grid">
+    <div class="calendar-wrap">
+      <div class="week-header">
+        <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div class="col-t7">T7</div><div class="col-cn">CN</div>
+      </div>
+      <div id="calendarGrid" class="calendar-grid"></div>
+      <div class="legend">
+        <span><i class="dot t7"></i> T7</span>
+        <span><i class="dot cn"></i> CN</span>
+        <span><i class="dot special"></i> Đặc biệt</span>
+        <span><i class="dot ram"></i> Mùng 1 / Rằm</span>
+      </div>
+    </div>
+
+    <div class="detail-wrap">
+      <div class="detail-card">
+        <div class="detail-head">
+          <div>
+            <div id="detailWeekday" class="detail-weekday">CHỦ NHẬT</div>
+            <div id="detailSolar" class="detail-solar">9 / 8 / 2026</div>
+            <div id="detailSolarSub" class="detail-sub">Dương lịch • Chủ Nhật, ngày 9 tháng 8 năm 2026</div>
+          </div>
+          <div id="detailBadge" class="detail-badge">9</div>
+        </div>
+        
+        <div class="detail-box lunar-box">
+          <div class="box-label">ÂM LỊCH</div>
+          <div id="detailLunarMain" class="box-main">Ngày 27 tháng 5 năm Bính Ngọ</div>
+          <div id="detailLunarSub" class="box-sub">Tháng 5 • Năm 2026</div>
+        </div>
+
+        <div class="detail-box">
+          <div class="box-label">CAN CHI</div>
+          <div class="can-chi-grid">
+            <div><span>Năm</span><b id="ccYear"></b></div>
+            <div><span>Tháng</span><b id="ccMonth"></b></div>
+            <div><span>Ngày</span><b id="ccDay"></b></div>
+          </div>
+        </div>
+
+        <div class="detail-box">
+          <div class="box-label">TIẾT KHÍ <span id="tietKhiDeg" class="deg"></span></div>
+          <div id="tietKhiName" class="box-main"></div>
+        </div>
+
+        <div class="detail-box">
+          <div class="box-label">GIỜ HOÀNG ĐẠO</div>
+          <div id="hoangDaoList" class="hoang-dao"></div>
+        </div>
+
+        <div id="holidayBox" class="detail-box holiday-box" style="display:none">
+          <div class="box-label">NGÀY LỄ</div>
+          <div id="holidayList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
