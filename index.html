@@ -85,3 +85,82 @@ function lu(d, m, y) {
 } 
 
 const $ = id => document.getElementById(id);
+const g = $("grid"), ti = $("title"), sh = $("sheet"); 
+const p = n => String(n).padStart(2, "0"); 
+const nw = new Date(); 
+let v = { y: nw.getFullYear(), m: nw.getMonth() }; 
+let sel = null; 
+
+$("wd").innerHTML = "T2 T3 T4 T5 T6 T7 CN".split(" ").map((s, i) => `<span${i > 4 ? ' class="we"' : ""}>${s}</span>`).join(""); 
+
+function nt(date) { 
+ const d = date.getDate(), m = date.getMonth() + 1, t = Date.UTC(date.getFullYear(), m - 1, d); 
+ return NOTES.filter(n => n.day === d && n.month === m).concat(RULES.filter(r => { 
+ const [y, o, e] = r.start.split("-"); 
+ const n = Math.round((t - Date.UTC(y, o - 1, e)) / 864e5); 
+ return n >= 0 && n % (7 * r.everyWeeks) === 0; 
+ })); 
+} 
+
+function mk() { for (const c of g.children) c.classList.toggle("sel", c._k === sel); } 
+
+function pick(k, ns = []) { 
+ sel = k; 
+ sh.hidden = !ns.length; 
+ sh.innerHTML = ns.map(n => `<div>${n.note}</div>`).join(""); 
+ mk(); 
+} 
+
+function rd() { 
+ ti.textContent = `Tháng ${v.m + 1} / ${v.y}`; 
+ g.innerHTML = ""; 
+ const o = (new Date(v.y, v.m, 1).getDay() + 6) % 7; 
+ const rows = Math.ceil((o + new Date(v.y, v.m + 1, 0).getDate()) / 7); 
+ const td = new Date().toDateString(); 
+
+ for (let i = 0; i < rows * 7; i++) { 
+ const dt = new Date(v.y, v.m, 1 - o + i), d = dt.getDate(); 
+ const l = lu(d, dt.getMonth() + 1, dt.getFullYear()); 
+ const ns = nt(dt); 
+ const co = ns.find(n => n.color); 
+ const pl = ns.some(n => !n.color); 
+ const b = document.createElement("button"); 
+ b._k = dt.getTime(); 
+ b.className = "cell"; 
+ b.classList.toggle("out", dt.getMonth() !== v.m); 
+ b.classList.toggle("we", i % 7 > 4); 
+ b.classList.toggle("new-moon", l.day === 1); 
+ b.classList.toggle("today", dt.toDateString() === td); 
+ b.classList.toggle("has-note", pl); 
+ b.innerHTML = 
+ (ns.length ? '<span class="ico">📌</span>' : "") + 
+ `<span class="d"${!pl && co ? ` style="color:${co.color}"` : ""}>${d}</span>` + 
+ `<span class="l">${l.day ? p(l.day) + "/" + p(l.month) : ""}</span>`; 
+ b.onclick = () => b._k === sel ? pick(null) : pick(b._k, ns); 
+ g.appendChild(b); 
+ } 
+} 
+
+function go(y, m) { 
+ const d = new Date(y, m, 1); 
+ v = { y: d.getFullYear(), m: d.getMonth() }; 
+ pick(null); 
+ rd(); 
+}
+$("prev").onclick = () => go(v.y, v.m - 1); 
+$("next").onclick = () => go(v.y, v.m + 1); 
+ti.onclick = () => go(nw.getFullYear(), nw.getMonth()); 
+document.onclick = e => { if (!e.target.closest(".cell, #sheet, .bar")) pick(null); }; 
+
+let sx, sy; 
+const ap = document.querySelector(".app"); 
+ap.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true }); 
+ap.addEventListener("touchend", e => { 
+ const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; 
+ if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(v.y, v.m + (dx < 0 ? 1 : -1)); 
+}, { passive: true }); 
+
+rd(); 
+ </script> 
+</body> 
+</html> 
