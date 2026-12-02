@@ -36,3 +36,52 @@ html, body { margin: 0; background: var(--bg); color: var(--fg); font-family: sy
 #sheet div { padding: 12px 14px; border-left: 4px solid var(--note); background: var(--line); border-radius: 8px; font-size: 16px; line-height: 1.4; } 
 #sheet div + div { margin-top: 8px; } 
 </style>
+</head> 
+<body> 
+ <main class="app"> 
+ <header class="bar"> 
+ <button id="prev" aria-label="Tháng trước">‹</button> 
+ <h1 id="title"></h1> 
+ <button id="next" aria-label="Tháng sau">›</button> 
+ </header> 
+ <div id="wd" class="weekdays"></div> 
+ <div id="grid" class="grid"></div> 
+ </main> 
+ <div id="sheet" role="dialog" hidden></div> 
+
+ <script> 
+const NOTES = [ 
+ { day: 1, month: 1, note: "Tết Dương lịch" }, 
+ { day: 14, month: 2, note: "Valentine" }, 
+ { day: 8, month: 3, note: "Quốc tế Phụ nữ" }, 
+ { day: 30, month: 4, note: "Ngày Giải phóng miền Nam" }, 
+ { day: 1, month: 5, note: "Quốc tế Lao động" }, 
+ { day: 1, month: 6, note: "Quốc tế Thiếu nhi" }, 
+ { day: 2, month: 9, note: "Quốc khánh" }, 
+ { day: 20, month: 10, note: "Ngày Phụ nữ Việt Nam" }, 
+ { day: 20, month: 11, note: "Ngày Nhà giáo Việt Nam" }, 
+ { day: 20, month: 12, note: "Sinh nhật Vân" }, 
+ { day: 25, month: 12, note: "Giáng sinh" }, 
+]; 
+
+const RULES = [ 
+ { start: "2026-12-05", everyWeeks: 2, note: "đi làm", color: "var(--fg)" }, 
+]; 
+
+const T = "06aa00b5501535504ba00a5b01457305270069680e93006aa00aea60ab5004b600aae40a4e00d2600f2630d5200db470d6a0096d004dd504ad00a4d00d4d40b2500d5580b5400b5a0155a6095b0049b00a9740a4b00aa501aa5206d401ad470ab600937004ae50c970064b0074a30da5016a58056c00aae0096d5092e00c9600d9540d4a00da5007552056a00a7a70a5d0092d00aab50a9500b4a00baa40ad50055d904b600a5b01517605270069301693406aa00ad5005b5104b600a6e60a2e00d2600ea650d5200daa0076a3056d004afb049d00a2d01d0b60b2500b5200dd240b5a0055d0055b2049b00a377064b00aa501b25506d200ad6014b63"; 
+
+function lu(d, m, y) { 
+ let n = Math.round((Date.UTC(y, m - 1, d) - Date.UTC(1950, 1, 17)) / 864e5); 
+ if (n >= 0) for (let i = 0; i < 101; i++) { 
+ const a = parseInt(T.slice(i * 5, i * 5 + 5), 16); 
+ for (let o = 1; o <= 12; o++) for (let q = 0; q < 2; q++) { 
+ if (q && o != (a & 15)) continue; 
+ const len = 29 + (a >> (q ? 16 : 16 - o) & 1); 
+ if (n < len) return { day: n + 1, month: o }; 
+ n -= len; 
+ } 
+ } 
+ return { day: 0, month: 0 }; 
+} 
+
+const $ = id => document.getElementById(id);
